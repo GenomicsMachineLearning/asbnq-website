@@ -144,6 +144,18 @@
   .platform .tag i { width: 8px; height: 8px; border-radius: 50%; }
   .platform p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
   .credit { margin: 28px 0 0; color: var(--muted); font-size: 12.5px; }
+  .subhead { display: flex; align-items: center; gap: 14px; margin: 0 0 24px; color: var(--muted); }
+  .subhead::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .subhead b { font-weight: 500; color: var(--text); }
+  .subhead.second { margin-top: 88px; }
+  .compute { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .compute li { background: var(--ink); color: #fff; border-radius: 2px; padding: 28px 26px 30px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; transition: transform .25s; }
+  .compute li:hover { transform: translateY(-2px); }
+  .compute li::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--accent); }
+  .compute .n { color: rgba(255,255,255,.5); }
+  .compute svg { width: 64px; height: 64px; display: block; margin: 6px 0 4px; }
+  .compute h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.05; margin: 0; }
+  .compute p { margin: 0; color: rgba(255,255,255,.68); font-size: 15.5px; line-height: 1.55; }
 
   /* ---------- contact ---------- */
   #contact { background: var(--ink); color: #fff; border-top: 0; padding: 112px 0; position: relative; overflow: hidden; }
@@ -177,6 +189,7 @@
   }
   @media (max-width: 960px) {
     .platforms { grid-template-columns: repeat(2, 1fr); }
+    .compute { grid-template-columns: repeat(2, 1fr); }
     .platform { grid-column: span 1; }
   }
   @media (max-width: 900px) {
@@ -206,7 +219,7 @@
     .pillars li + li { border-top: 1px solid var(--rule); }
     .people { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
     .person h3 { font-size: 22px; }
-    .platforms { grid-template-columns: 1fr; }
+    .platforms, .compute { grid-template-columns: 1fr; }
     footer .wrap { grid-template-columns: 1fr; }
     footer .base { flex-direction: column; gap: 6px; }
   }
@@ -315,8 +328,46 @@
       <div class="sec-head">
         <span class="mono label"><span class="num">04 — Capabilities</span></span>
       </div>
+      <h3 class="subhead mono"><b>04.1</b> Spatial instruments</h3>
       <ul class="platforms" id="platforms"></ul>
       <p class="credit">Product images © 10x Genomics, Bruker Spatial Biology, Akoya Biosciences (Quanterix) and Lunaphore (Bio-Techne). Xenium, Visium, CytAssist, CosMx, PhenoCycler and COMET are trademarks of their respective owners.</p>
+
+      <h3 class="subhead second mono" id="computational"><b>04.2</b> Computational capabilities</h3>
+      <ul class="compute">
+        <li class="reveal" style="--accent:var(--cy5)">
+          <span class="mono n">01</span>
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <g stroke="rgba(255,255,255,.28)" stroke-width="1"><path d="M10 14L32 22M10 14L32 42M10 32L32 22M10 32L32 42M10 50L32 22M10 50L32 42M32 22L54 32M32 42L54 32"/></g>
+            <circle cx="10" cy="14" r="4" fill="var(--dapi)"/><circle cx="10" cy="32" r="4" fill="var(--fitc)"/><circle cx="10" cy="50" r="4" fill="var(--cy3)"/>
+            <circle cx="32" cy="22" r="4.5" fill="#fff"/><circle cx="32" cy="42" r="4.5" fill="#fff"/><circle cx="54" cy="32" r="5.5" fill="var(--cy5)"/>
+          </svg>
+          <h3>Machine Learning</h3>
+          <p>Deep learning on spatial omics and histology images, from cell segmentation and annotation to predicting molecular profiles from tissue morphology.</p>
+        </li>
+        <li class="reveal" style="--accent:var(--fitc)">
+          <span class="mono n">02</span>
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="6" y="20" width="30" height="30" rx="3" fill="var(--dapi)" fill-opacity=".35" stroke="var(--dapi)"/>
+            <rect x="17" y="12" width="30" height="30" rx="3" fill="var(--fitc)" fill-opacity=".3" stroke="var(--fitc)"/>
+            <rect x="28" y="4" width="30" height="30" rx="3" fill="var(--cy5)" fill-opacity=".3" stroke="var(--cy5)"/>
+            <circle cx="32" cy="30" r="3.5" fill="#fff"/>
+          </svg>
+          <h3>Multimodal Integration</h3>
+          <p>Bringing spatial transcriptomics, proteomics, single-cell and imaging data together into one aligned view of the same tissue.</p>
+        </li>
+        <li class="reveal" style="--accent:var(--cy3)">
+          <span class="mono n">03</span>
+          <svg viewBox="0 0 64 64" aria-hidden="true" id="atlasIcon"></svg>
+          <h3>Atlas Analysis</h3>
+          <p>Building and querying reference atlases to map cell types, niches and tissue architecture across samples, cohorts and conditions.</p>
+        </li>
+        <li class="reveal" style="--accent:var(--cy7)">
+          <span class="mono n">04</span>
+          <svg viewBox="0 0 64 64" aria-hidden="true" id="markerIcon"></svg>
+          <h3>Biomarker Discovery</h3>
+          <p>Finding spatial cell states, neighbourhoods and interactions linked to disease progression, treatment response and patient outcome.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -327,7 +378,7 @@
       <div>
         <h2>Contact us</h2>
         <p>Questions about the Network, its members or its capabilities? Get in touch.</p>
-        <a class="email" href="mailto:ncstar@qimrb.edu.au">ncstar@qimrb.edu.au <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="email" href="mailto:asbnqld@gmail.com">asbnqld@gmail.com <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -340,7 +391,7 @@
       <p class="mono" style="color:rgba(255,255,255,.5)">ASBNQ</p>
     </div>
     <p class="ack">We acknowledge the Traditional Owners and Custodians of the lands across Queensland on which we live and work, and pay our respects to Elders past and present.</p>
-    <div class="base mono"><span>© <span id="yr"></span> ASBNQ</span><a href="mailto:ncstar@qimrb.edu.au" style="text-decoration:none">ncstar@qimrb.edu.au</a></div>
+    <div class="base mono"><span>© <span id="yr"></span> ASBNQ</span><a href="mailto:asbnqld@gmail.com" style="text-decoration:none">asbnqld@gmail.com</a></div>
   </div>
 </footer>
 
@@ -449,6 +500,13 @@ groups.forEach(p => addChip(groupKey(p), `${esc(p.short)} <span class="city">–
 applyFilter("all");
 
 /* ---------- capabilities ---------- */
+(() => {
+  const spots = (fn) => { let o = ""; for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) { const x = 8 + c * 8 + (r % 2) * 4, y = 8 + r * 7.5; if (x > 58) continue; o += fn(x, y); } return o; };
+  const cl = ["var(--dapi)", "var(--fitc)", "var(--cy3)", "var(--cy5)"];
+  document.getElementById("atlasIcon").innerHTML = spots((x, y) => `<circle cx="${x}" cy="${y}" r="2.8" fill="${cl[(x < 30 ? 0 : 1) + (y < 30 ? 0 : 2)]}" fill-opacity=".85"/>`);
+  document.getElementById("markerIcon").innerHTML = spots((x, y) => `<circle cx="${x}" cy="${y}" r="2.8" fill="${Math.hypot(x - 36, y - 30.5) < 9 ? "var(--cy7)" : "rgba(255,255,255,.22)"}"/>`)
+    + `<circle cx="36" cy="30.5" r="13" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+})();
 document.getElementById("platforms").innerHTML = PLATFORMS.map(p => `
   <li class="platform reveal">
     <figure><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></figure>
