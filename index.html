@@ -134,7 +134,6 @@
   /* ---------- capabilities ---------- */
   .platforms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
   .platform { grid-column: span 2; background: #fff; border: 1px solid var(--rule); border-radius: 2px; display: flex; flex-direction: column; overflow: hidden; transition: border-color .25s, transform .25s; }
-  .platform:nth-child(n+4) { grid-column: span 3; }
   .platform:hover { border-color: var(--ink); transform: translateY(-2px); }
   .platform figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; padding: 22px; border-bottom: 1px solid #ece7dc; background: #fff; }
   .platform img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -178,8 +177,7 @@
   }
   @media (max-width: 960px) {
     .platforms { grid-template-columns: repeat(2, 1fr); }
-    .platform, .platform:nth-child(n+4) { grid-column: span 1; }
-    .platform:last-child { grid-column: 1 / -1; }
+    .platform { grid-column: span 1; }
   }
   @media (max-width: 900px) {
     #tissue { width: 100%; opacity: .42; -webkit-mask-image: none; mask-image: none; }
@@ -209,7 +207,6 @@
     .people { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
     .person h3 { font-size: 22px; }
     .platforms { grid-template-columns: 1fr; }
-    .platform:last-child { grid-column: auto; }
     footer .wrap { grid-template-columns: 1fr; }
     footer .base { flex-direction: column; gap: 6px; }
   }
@@ -319,7 +316,7 @@
         <span class="mono label"><span class="num">04 — Capabilities</span></span>
       </div>
       <ul class="platforms" id="platforms"></ul>
-      <p class="credit">Product images © 10x Genomics, Bruker Spatial Biology and Akoya Biosciences (Quanterix). Xenium, Visium, CytAssist, CosMx and PhenoCycler are trademarks of their respective owners.</p>
+      <p class="credit">Product images © 10x Genomics, Bruker Spatial Biology, Akoya Biosciences (Quanterix) and Lunaphore (Bio-Techne). Xenium, Visium, CytAssist, CosMx, PhenoCycler and COMET are trademarks of their respective owners.</p>
     </div>
   </section>
 
@@ -363,9 +360,10 @@ const MEMBERS = [
   { title: "Dr",     name: "Arun Everest-Dass", inst: "Griffith University",                unit: "Institute for Biomedicine and Glycomics",          short: "Griffith",       city: "Gold Coast",     photo: "images/members/arun-everest-dass.jpg" },
   { title: "A/Prof", name: "Mark Adams",        inst: "Queensland University of Technology", unit: "School of Biomedical Sciences",                   short: "QUT",            city: "Brisbane",       photo: "images/members/mark-adams.jpg" },
   { title: "Prof",   name: "Andrew Mallett",    inst: "Townsville University Hospital",     unit: "James Cook University",                            short: "Townsville University Hospital", city: "Townsville", photo: "images/members/andrew-mallett.jpg" },
-  { title: "Dr",     name: "Gemma Turato",      inst: "Sunshine Coast Health Institute",    unit: "",                                                 short: "Sunshine Coast Health Institute", city: "Sunshine Coast", photo: "" },
+  { title: "Dr",     name: "Gemma Turato",      inst: "Sunshine Coast Health Institute",    unit: "",                                                 short: "Sunshine Coast Health Institute", city: "Sunshine Coast", photo: "images/members/gemma-turato.jpg" },
   { title: "Mr",     name: "Sach Jayasinghe",   inst: "QCIF",                               unit: "Queensland Cyber Infrastructure Foundation",       short: "QCIF",           city: "Brisbane",       photo: "images/members/sach-jayasinghe.jpg" },
   { title: "Prof",   name: "Denise Doolan",     inst: "The University of Queensland",       unit: "Institute for Molecular Bioscience",               short: "UQ",             city: "Brisbane",       photo: "images/members/denise-doolan.jpg" },
+  { title: "Dr",     name: "Amanda Oliver",     inst: "QIMR Berghofer",                     unit: "Barrier Immunity Lab",                             short: "QIMR Berghofer", city: "Brisbane",       photo: "images/members/amanda-oliver.jpg" },
 ];
 
 /* Capabilities — edit here. */
@@ -375,6 +373,7 @@ const PLATFORMS = [
   { name: "Visium HD",          vendor: "10x Genomics",             img: "images/platforms/visium-hd.jpg",          alt: "Visium HD capture area made of 2 by 2 micron barcoded squares", tag: "Sequencing · 2 µm bins", c: "var(--cy3)", text: "Whole-transcriptome profiling on a continuous lawn of 2 × 2 µm barcoded squares, binned to single-cell scale. Run on the CytAssist." },
   { name: "CosMx SMI",          vendor: "Bruker Spatial Biology",   img: "images/platforms/cosmx.jpg",              alt: "CosMx Spatial Molecular Imager instrument", tag: "In situ RNA + protein", c: "var(--cy7)", text: "Spatial Molecular Imager for high-plex, single-molecule imaging of RNA and protein at single-cell and subcellular resolution." },
   { name: "PhenoCycler-Fusion", vendor: "Akoya Biosciences",        img: "images/platforms/phenocycler-fusion.jpg", alt: "PhenoCycler-Fusion system",           tag: "Spatial proteomics",            c: "var(--dapi)", text: "Ultra-high-plex spatial phenotyping: whole-slide imaging of dozens of protein markers at single-cell resolution." },
+  { name: "COMET",              vendor: "Lunaphore (Bio-Techne)",   img: "images/platforms/comet.jpg",              alt: "Lunaphore COMET system with its imaging display", tag: "Spatial proteomics · seqIF", c: "var(--fitc)", text: "Fully automated sequential immunofluorescence: staining, imaging and elution cycles on the instrument for hyperplex protein panels on a single tissue section." },
 ];
 
 const CITY_COLOR = { "Brisbane": "#ff4f8b", "Gold Coast": "#ffb340", "Sunshine Coast": "#b78cff", "Townsville": "#3fcf8e", "Cairns": "#4a7dff" };
