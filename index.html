@@ -89,8 +89,7 @@
   .label { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 8px; }
   .label .num { color: var(--maroon); }
   .label .sub { color: var(--muted); }
-  .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 48px; margin-bottom: 56px; align-items: baseline; }
-  .sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1; margin: 0; letter-spacing: -.01em; }
+  .sec-head { margin-bottom: 32px; }
 
   /* ---------- background ---------- */
   .vision { font-family: var(--serif); font-size: clamp(28px, 3.3vw, 44px); line-height: 1.18; margin: 0; max-width: 22em; }
@@ -185,7 +184,7 @@
   @media (max-width: 900px) {
     #tissue { width: 100%; opacity: .42; -webkit-mask-image: none; mask-image: none; }
     .legend { display: none; }
-    .sec-head, .row { grid-template-columns: 1fr; gap: 14px; }
+    .row { grid-template-columns: 1fr; gap: 14px; }
     .label { position: static; flex-direction: row; gap: 14px; margin-bottom: 8px; }
     .people { grid-template-columns: repeat(3, 1fr); }
     section.block { padding: 88px 0; }
@@ -283,7 +282,7 @@
         </li>
         <li>
           <div class="chan mono"><i style="background:var(--cy5)"></i>02 · Funding</div>
-          <h3>Boost attraction of domestic and international investment</h3>
+          <h3>Boost attraction of domestic and international funding</h3>
         </li>
         <li>
           <div class="chan mono"><i style="background:var(--fitc)"></i>03 · Shared capability</div>
@@ -304,7 +303,6 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="mono label"><span class="num">03 — Members</span></span>
-        <h2>The people behind the Network</h2>
       </div>
       <div class="members-meta">
         <div class="filters" role="group" aria-label="Filter members by affiliation and city" id="filters"></div>
@@ -319,7 +317,6 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="mono label"><span class="num">04 — Capabilities</span></span>
-        <h2>Spatial platforms</h2>
       </div>
       <ul class="platforms" id="platforms"></ul>
       <p class="credit">Product images © 10x Genomics, Bruker Spatial Biology and Akoya Biosciences (Quanterix). Xenium, Visium, CytAssist, CosMx and PhenoCycler are trademarks of their respective owners.</p>
