@@ -1,2 +1,2 @@
-Put collaborator profile photos here (square or 4:5 portrait, ~800px wide JPG/WebP),
-then set `photo: "images/<file>"` for that person in the COLLABORATORS list in index.html.
+- `members/` — member portraits (JPG, ≤700px). Set `photo: "images/members/<file>.jpg"` in the MEMBERS list in index.html.
+- `platforms/` — instrument images for the Capabilities section (PLATFORMS list in index.html).
