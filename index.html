@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASBNQ · Advanced Spatial Biology Network Queensland</title>
+<meta name="description" content="Advanced Spatial Biology Network Queensland (ASBNQ): a consortium uniting Queensland's spatial biology, multi-omics, research and clinical expertise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0c1719;
+    --ink-2: #13252a;
+    --paper: #f3efe6;
+    --paper-2: #e9e3d6;
+    --text: #14201f;
+    --muted: #55605d;
+    --rule: #cfc7b6;
+    --maroon: #7b1e3b;        /* Queensland maroon */
+    --maroon-soft: #a3385a;
+    /* fluorescence channels */
+    --dapi: #4a7dff;
+    --fitc: #3fcf8e;
+    --cy3:  #ffb340;
+    --cy5:  #ff4f8b;
+    --cy7:  #b78cff;
+    --serif: "Instrument Serif", "Times New Roman", serif;
+    --sans: "Hanken Grotesk", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --wrap: 1240px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ---------- nav ---------- */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .brand-mark { width: 26px; height: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .brand-mark i { border-radius: 50%; background: rgba(255,255,255,.25); }
+  .brand-mark i:nth-child(1) { background: var(--cy5); } .brand-mark i:nth-child(5) { background: var(--fitc); } .brand-mark i:nth-child(9) { background: var(--dapi); }
+  .brand-mark i:nth-child(3) { background: var(--cy3); }
+  .brand b { font-family: var(--mono); font-weight: 500; letter-spacing: .14em; font-size: 14px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; color: rgba(255,255,255,.78); font-size: 15px; position: relative; padding: 6px 0; }
+  .nav ul a:hover, .nav ul a:focus-visible { color: #fff; }
+  .nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  .nav ul a:hover::after, .nav ul a.active::after { transform: scaleX(1); }
+  .nav.solid { background: rgba(243,239,230,.92); backdrop-filter: blur(10px); border-bottom-color: var(--rule); }
+  .nav.solid .brand { color: var(--ink); }
+  .nav.solid .brand-mark i { background: rgba(12,23,25,.18); }
+  .nav.solid .brand-mark i:nth-child(1) { background: var(--cy5); } .nav.solid .brand-mark i:nth-child(5) { background: var(--fitc); } .nav.solid .brand-mark i:nth-child(9) { background: var(--dapi); } .nav.solid .brand-mark i:nth-child(3) { background: var(--cy3); }
+  .nav.solid ul a { color: var(--muted); }
+  .nav.solid ul a:hover, .nav.solid ul a.active { color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; background: radial-gradient(120% 90% at 75% 40%, #142a2f 0%, var(--ink) 60%); color: #fff; min-height: max(660px, 94vh); overflow: hidden; display: flex; align-items: flex-end; }
+  #tissue { position: absolute; top: 0; right: 0; height: 100%; width: 66%; display: block; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%); mask-image: linear-gradient(to right, transparent 0, #000 38%); }
+  .hero-copy { position: relative; z-index: 2; padding: 140px 0 88px; width: 100%; }
+  .hero-copy .eyebrow { color: rgba(255,255,255,.6); display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+  .hero-copy .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--cy5); }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6vw, 88px); line-height: .96; letter-spacing: -.01em; margin: 0; max-width: 8.6em; }
+  .hero h1 em { font-style: italic; color: #ffd2df; }
+  .hero .acronym { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 7px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 2px; color: rgba(255,255,255,.85); }
+  .hero .lede { max-width: 30em; font-size: 19px; line-height: 1.55; color: rgba(255,255,255,.76); margin: 26px 0 36px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 2px; transition: background .2s, color .2s, border-color .2s; white-space: nowrap; }
+  .btn-primary { background: #fff; color: var(--ink); }
+  .btn-primary:hover { background: #ffd2df; }
+  .btn-ghost { border: 1px solid rgba(255,255,255,.3); color: #fff; }
+  .btn-ghost:hover { border-color: #fff; }
+  .btn:focus-visible, .nav a:focus-visible { outline: 2px solid var(--cy3); outline-offset: 3px; }
+  .legend { position: absolute; z-index: 2; right: 32px; bottom: 28px; display: flex; gap: 16px; color: rgba(255,255,255,.55); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ---------- section shell ---------- */
+  section.block { padding: 128px 0; border-top: 1px solid var(--rule); }
+  .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 48px; margin-bottom: 64px; align-items: baseline; }
+  .sec-num { color: var(--maroon); }
+  .sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1; margin: 0; letter-spacing: -.01em; }
+
+  /* ---------- background ---------- */
+  .bg-grid { display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
+  .bg-label { position: sticky; top: 96px; align-self: start; color: var(--muted); }
+  .vision { font-family: var(--serif); font-size: clamp(28px, 3.3vw, 44px); line-height: 1.18; margin: 0 0 18px; max-width: 22em; }
+  .vision mark { background: none; color: var(--maroon); font-style: italic; }
+  .divider { height: 1px; background: var(--rule); margin: 72px 0; }
+  .mission p { font-size: 20px; line-height: 1.6; max-width: 38em; margin: 0 0 48px; }
+  .pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+  .pillars li { padding: 28px 28px 32px 0; position: relative; }
+  .pillars li + li { padding-left: 28px; border-left: 1px solid var(--rule); }
+  .pillars .chan { display: flex; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 22px; }
+  .pillars .chan i { width: 10px; height: 10px; border-radius: 50%; }
+  .pillars h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.08; margin: 0 0 12px; }
+  .pillars p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  /* ---------- collaborators ---------- */
+  #collaborators { background: var(--paper-2); }
+  .collab-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin: -24px 0 36px 268px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-family: var(--mono); font-size: 12px; letter-spacing: .05em; padding: 7px 12px; border: 1px solid var(--rule); background: transparent; color: var(--text); border-radius: 999px; cursor: pointer; transition: all .2s; }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+  .count { color: var(--muted); }
+  .people { display: grid; grid-template-columns: repeat(5, 1fr); gap: 36px 24px; list-style: none; margin: 0; padding: 0; }
+  .person { transition: opacity .3s, transform .3s; }
+  .person.hide { display: none; }
+  .photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink); border-radius: 2px; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; filter: grayscale(.15); }
+  .person:hover .photo img { transform: scale(1.04); }
+  .monogram { position: absolute; inset: 0; display: grid; place-items: center; }
+  .monogram canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .monogram span { position: relative; font-family: var(--serif); font-size: 54px; color: #fff; letter-spacing: .02em; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+  .photo .loc { position: absolute; left: 10px; bottom: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(12,23,25,.6); backdrop-filter: blur(4px); padding: 4px 7px; border-radius: 2px; }
+  .person .title { margin: 16px 0 4px; color: var(--maroon); font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+  .person h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.05; margin: 0 0 8px; }
+  .person .inst { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  .person .inst b { display: block; font-weight: 600; color: var(--text); }
+  .tbc { display: inline-block; margin-left: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--maroon); border: 1px dashed var(--maroon-soft); padding: 1px 5px; border-radius: 2px; vertical-align: 2px; }
+
+  /* ---------- footer ---------- */
+  footer { background: var(--ink); color: rgba(255,255,255,.7); padding: 64px 0 40px; font-size: 14.5px; }
+  footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+  footer .name { font-family: var(--serif); font-size: 30px; color: #fff; line-height: 1.1; margin: 0 0 8px; }
+  footer .ack { margin: 0; max-width: 34em; }
+  footer .base { grid-column: 1 / -1; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.12); padding-top: 22px; color: rgba(255,255,255,.45); }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1100px) {
+    .people { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 900px) {
+    #tissue { width: 100%; opacity: .42; -webkit-mask-image: none; mask-image: none; }
+    .legend { display: none; }
+    .sec-head, .bg-grid { grid-template-columns: 1fr; gap: 14px; }
+    .bg-label { position: static; }
+    .collab-meta { margin-left: 0; }
+    .pillars { grid-template-columns: 1fr; }
+    .pillars li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .people { grid-template-columns: repeat(3, 1fr); }
+    section.block { padding: 96px 0; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 20px; }
+    .nav ul { gap: 18px; }
+    .nav ul a { font-size: 14px; }
+    .hero .lede { font-size: 17px; }
+    .people { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
+    .person h3 { font-size: 22px; }
+    .monogram span { font-size: 42px; }
+    footer .wrap { grid-template-columns: 1fr; }
+    footer .base { flex-direction: column; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ASBNQ home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <b>ASBNQ</b>
+    </a>
+    <ul>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#collaborators">Collaborators</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="tissue" aria-label="Map of Queensland drawn as a spatial transcriptomics spot array, with Brisbane, Gold Coast, Townsville and Cairns highlighted" role="img"></canvas>
+  <div class="wrap hero-copy">
+    <div class="eyebrow mono">Spatial biology &amp; multi-omics consortium · Queensland, Australia</div>
+    <h1>Advanced Spatial Biology Network <em>Queensland</em></h1>
+    <div class="acronym mono">ASBNQ</div>
+    <p class="lede">Uniting Queensland’s spatial and multi-omics capabilities, research and clinical expertise to drive breakthrough discoveries, innovation and societal impact.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#background">Background <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-ghost" href="#collaborators">Collaborators</a>
+    </div>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:var(--cy5)"></i>Brisbane</span>
+    <span><i style="background:var(--cy3)"></i>Gold Coast</span>
+    <span><i style="background:var(--fitc)"></i>Townsville</span>
+    <span><i style="background:var(--dapi)"></i>Cairns</span>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="background">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono sec-num">01 — Background</span>
+        <h2>Why a network</h2>
+      </div>
+
+      <div class="bg-grid">
+        <div class="bg-label mono">Vision</div>
+        <div class="reveal">
+          <p class="vision">To create a <mark>world-leading ecosystem</mark> that unites Queensland’s (and Australia’s) spatial and multi-omics expertise and capabilities, enabling breakthrough discoveries, transformative innovation, and meaningful societal impact.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="bg-grid">
+        <div class="bg-label mono">Mission</div>
+        <div class="mission reveal">
+          <p>To leverage the collective spatial biology, multi-omics, research and clinical expertise and capabilities of Queensland to accelerate breakthrough discoveries, transformative innovation, and meaningful societal impact. As a consortium, the Network will:</p>
+          <ol class="pillars">
+            <li>
+              <div class="chan mono"><i style="background:var(--cy5)"></i>01 · Investment</div>
+              <h3>Boost attraction of domestic and international investment</h3>
+            </li>
+            <li>
+              <div class="chan mono"><i style="background:var(--fitc)"></i>02 · Shared capability</div>
+              <h3>Enhance collaborative outputs</h3>
+              <p>via effective and efficient sharing of resources and capabilities.</p>
+            </li>
+            <li>
+              <div class="chan mono"><i style="background:var(--dapi)"></i>03 · Translation</div>
+              <h3>Foster partnerships towards research translation</h3>
+              <p>across researchers, industry and government.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="collaborators">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono sec-num">02 — Collaborators</span>
+        <h2>The people behind the Network</h2>
+      </div>
+      <div class="collab-meta">
+        <div class="filters" role="group" aria-label="Filter collaborators by location" id="filters"></div>
+        <span class="mono count" id="count" aria-live="polite"></span>
+      </div>
+      <ul class="people" id="people"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="name">Advanced Spatial Biology Network Queensland</p>
+      <p class="mono" style="color:rgba(255,255,255,.5)">ASBNQ</p>
+    </div>
+    <p class="ack">We acknowledge the Traditional Owners and Custodians of the lands across Queensland on which we live and work, and pay our respects to Elders past and present.</p>
+    <div class="base mono"><span>© <span id="yr"></span> ASBNQ</span><span>Queensland, Australia</span></div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   Collaborators — edit here.
+   photo: put a file in /images (e.g. images/quan-nguyen.jpg)
+          and set photo: "images/quan-nguyen.jpg".
+          Leave "" to show the monogram placeholder.
+   tbc:   true shows a "to confirm" tag next to the affiliation.
+   ========================================================= */
+const COLLABORATORS = [
+  { title: "A/Prof", name: "Quan Nguyen",        inst: "QIMR Berghofer",                     unit: "Genomics and Machine Learning Lab",          city: "Brisbane",   photo: "" },
+  { title: "Prof",   name: "Paul Clark",         inst: "QIMR Berghofer",                     unit: "",                                           city: "Brisbane",   photo: "", tbc: true },
+  { title: "A/Prof", name: "Arutha Kulasinghe",  inst: "The University of Queensland",       unit: "Frazer Institute",                           city: "Brisbane",   photo: "" },
+  { title: "A/Prof", name: "Andreas Kupz",       inst: "James Cook University",              unit: "Australian Institute of Tropical Health and Medicine", city: "Cairns", photo: "" },
+  { title: "A/Prof", name: "David Muller",       inst: "The University of Queensland",       unit: "School of Chemistry and Molecular Biosciences", city: "Brisbane", photo: "" },
+  { title: "Dr",     name: "Arun Everest-Dass",  inst: "Griffith University",                unit: "Institute for Biomedicine and Glycomics",    city: "Gold Coast", photo: "" },
+  { title: "A/Prof", name: "Mark Adams",         inst: "Queensland University of Technology", unit: "Centre for Genomics and Personalised Health", city: "Brisbane", photo: "" },
+  { title: "Prof",   name: "Andrew Mallett",     inst: "James Cook University",              unit: "Townsville University Hospital",             city: "Townsville", photo: "" },
+  { title: "Dr",     name: "Gemma Turanto",      inst: "Affiliation to be confirmed",        unit: "",                                           city: "",           photo: "", tbc: true },
+  { title: "Mr",     name: "Sach Jayasinghe",    inst: "QCIF",                               unit: "Queensland Cyber Infrastructure Foundation", city: "Brisbane",   photo: "" },
+];
+
+const CITY_COLOR = { "Brisbane": "#ff4f8b", "Gold Coast": "#ffb340", "Townsville": "#3fcf8e", "Cairns": "#4a7dff", "": "#8a8f8c" };
+const PALETTE = ["#4a7dff", "#3fcf8e", "#ffb340", "#ff4f8b", "#b78cff"];
+
+/* ---------- people grid ---------- */
+const list = document.getElementById("people");
+function initials(n) { return n.split(/[\s-]+/).filter(Boolean).map(p => p[0]).slice(0, 2).join(""); }
+function seed(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507), h = Math.imul(h ^ (h >>> 13), 3266489909), (h ^= h >>> 16) >>> 0) / 4294967296); }
+
+function paintMonogram(cv, p) {
+  const r = seed(p.name), dpr = Math.min(devicePixelRatio || 1, 2);
+  const w = cv.clientWidth || 200, h = cv.clientHeight || 250;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  g.fillStyle = "#0c1719"; g.fillRect(0, 0, w, h);
+  // tiny tissue section: a few "domains" rendered as a hex spot array
+  const centers = Array.from({ length: 4 }, () => ({ x: r() * w, y: r() * h, c: PALETTE[Math.floor(r() * PALETTE.length)] }));
+  const s = 9, dy = s * 0.866;
+  for (let row = 0, y = s / 2; y < h; row++, y += dy) {
+    for (let x = (row % 2) * s / 2 + s / 2; x < w; x += s) {
+      let best = centers[0], bd = 1e9;
+      for (const c of centers) { const d = (c.x - x) ** 2 + (c.y - y) ** 2; if (d < bd) { bd = d; best = c; } }
+      g.globalAlpha = 0.18 + 0.5 * Math.max(0, 1 - Math.sqrt(bd) / (w * 0.6)) * (0.6 + r() * 0.4);
+      g.fillStyle = best.c; g.beginPath(); g.arc(x, y, s * 0.36, 0, 7); g.fill();
+    }
+  }
+  g.globalAlpha = 1;
+}
+
+COLLABORATORS.forEach(p => {
+  const li = document.createElement("li");
+  li.className = "person reveal";
+  li.dataset.city = p.city;
+  const full = `${p.title} ${p.name}`;
+  li.innerHTML = `
+    <div class="photo">
+      ${p.photo
+        ? `<img src="${p.photo}" alt="Portrait of ${full}" loading="lazy">`
+        : `<div class="monogram" role="img" aria-label="Photo placeholder for ${full}"><canvas></canvas><span>${initials(p.name)}</span></div>`}
+      ${p.city ? `<span class="loc">${p.city}</span>` : ""}
+    </div>
+    <p class="title">${p.title}</p>
+    <h3>${p.name}</h3>
+    <p class="inst"><b>${p.inst}${p.tbc ? '<span class="tbc">TBC</span>' : ""}</b>${p.unit}</p>`;
+  list.appendChild(li);
+  const cv = li.querySelector(".monogram canvas");
+  if (cv) requestAnimationFrame(() => paintMonogram(cv, p));
+});
+addEventListener("resize", () => {
+  document.querySelectorAll(".monogram canvas").forEach((cv, i) => {
+    const p = COLLABORATORS.filter(x => !x.photo)[i]; if (p) paintMonogram(cv, p);
+  });
+});
+
+/* ---------- filters ---------- */
+const cities = ["All", ...[...new Set(COLLABORATORS.map(p => p.city).filter(Boolean))]];
+const filters = document.getElementById("filters"), count = document.getElementById("count");
+function applyFilter(city) {
+  let n = 0;
+  document.querySelectorAll(".person").forEach(el => {
+    const show = city === "All" || el.dataset.city === city;
+    el.classList.toggle("hide", !show); if (show) n++;
+  });
+  filters.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.city === city));
+  count.textContent = `${n} of ${COLLABORATORS.length} collaborators`;
+}
+cities.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.dataset.city = c; b.textContent = c;
+  b.addEventListener("click", () => applyFilter(c));
+  filters.appendChild(b);
+});
+applyFilter("All");
+
+/* ---------- hero: Queensland as a spot array ---------- */
+(() => {
+  const cv = document.getElementById("tissue"), g = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // simplified Queensland outline [lon, lat]
+  const QLD = [[142.5,-10.7],[143.4,-12.3],[143.6,-13.9],[144.6,-14.3],[145.4,-14.9],[145.4,-16.3],[146.0,-17.6],[146.3,-18.9],[147.5,-19.4],[148.6,-20.2],[149.4,-21.3],[150.2,-22.2],[150.8,-22.6],[151.1,-23.6],[152.3,-24.6],[152.9,-25.4],[153.1,-26.2],[153.2,-27.3],[153.6,-28.2],[152.4,-28.7],[151.0,-29.0],[149.5,-28.6],[148.9,-29.0],[141.0,-29.0],[141.0,-26.0],[138.0,-26.0],[138.0,-16.5],[139.3,-17.3],[140.6,-17.5],[141.4,-16.2],[141.6,-14.5],[141.5,-13.2],[141.9,-12.2],[142.1,-11.1]];
+  const HUBS = [
+    { name: "Cairns",     lon: 145.77, lat: -16.92, c: "#4a7dff" },
+    { name: "Townsville", lon: 146.82, lat: -19.26, c: "#3fcf8e" },
+    { name: "Brisbane",   lon: 153.03, lat: -27.47, c: "#ff4f8b" },
+    { name: "Gold Coast", lon: 153.40, lat: -28.02, c: "#ffb340" },
+  ];
+  const counts = {}; COLLABORATORS.forEach(p => { if (p.city) counts[p.city] = (counts[p.city] || 0) + 1; });
+
+  let W, H, dpr, spots = [], proj, t0 = performance.now();
+  function inside(pt, poly) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) c = !c;
+    }
+    return c;
+  }
+  function field(lon, lat) {
+    return Math.sin(lon * 0.9 + lat * 0.35) + Math.cos(lat * 0.8 - lon * 0.25) * 0.8 + Math.sin((lon + lat) * 1.7) * 0.35;
+  }
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const lon0 = 137.6, lon1 = 154.0, lat0 = -10.2, lat1 = -29.4;
+    const kx = Math.cos(20 * Math.PI / 180);
+    const mw = (lon1 - lon0) * kx, mh = lat0 - lat1;
+    const pad = Math.max(40, H * 0.09);
+    const scale = Math.min((W - (W > 700 ? 200 : pad * 1.4)) / mw, (H - pad * 2) / mh);
+    const wide = W > 700;
+    const ox = wide ? W - mw * scale - 170 : (W - mw * scale) / 2, oy = (H - mh * scale) / 2;
+    proj = (lon, lat) => [ox + (lon - lon0) * kx * scale, oy + (lat0 - lat) * scale];
+    const step = Math.max(7, Math.min(13, scale * 0.42));
+    spots = [];
+    const dy = step * 0.866;
+    const inv = (x, y) => [lon0 + (x - ox) / (kx * scale), lat0 - (y - oy) / scale];
+    for (let row = 0, y = oy; y < oy + mh * scale; row++, y += dy) {
+      for (let x = ox + (row % 2) * step / 2; x < ox + mw * scale; x += step) {
+        const [lon, lat] = inv(x, y);
+        if (!inside([lon, lat], QLD)) continue;
+        // cluster label from field, boosted near hubs
+        let v = field(lon, lat), near = null, nd = 1e9;
+        for (const h of HUBS) { const d = Math.hypot(lon - h.lon, lat - h.lat); if (d < nd) { nd = d; near = h; } }
+        let color = PALETTE[Math.floor(((v + 2.2) / 4.4) * PALETTE.length + 5) % PALETTE.length];
+        let a = 0.22 + 0.22 * ((v + 2.2) / 4.4);
+        if (nd < 1.6) { color = near.c; a = 0.55 + 0.4 * (1 - nd / 1.6); }
+        spots.push({ x, y, color, a, r: step * 0.33, ph: Math.random() * 6.28, d: (x - ox) / (mw * scale) * 0.6 + (y - oy) / (mh * scale) * 0.4 });
+      }
+    }
+  }
+  function draw(now) {
+    const t = (now - t0) / 1000;
+    g.clearRect(0, 0, W, H);
+    for (const s of spots) {
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (t * 0.75 - s.d) * 3));
+      if (p <= 0) continue;
+      const tw = reduce ? 1 : 0.85 + 0.15 * Math.sin(t * 1.3 + s.ph);
+      g.globalAlpha = s.a * p * tw;
+      g.fillStyle = s.color;
+      g.beginPath(); g.arc(s.x, s.y, s.r * (0.6 + 0.4 * p), 0, 6.283); g.fill();
+    }
+    g.globalAlpha = 1;
+    // hub markers
+    const showHubs = reduce ? 1 : Math.min(1, Math.max(0, t * 0.75 - 1.0));
+    if (showHubs > 0 && W > 520) {
+      g.font = `500 11px "IBM Plex Mono", monospace`;
+      HUBS.forEach((h, i) => {
+        const [x, y] = proj(h.lon, h.lat);
+        const pulse = reduce ? 0.5 : (t * 0.6 + i * 0.25) % 1;
+        g.globalAlpha = showHubs * (1 - pulse) * 0.8;
+        g.strokeStyle = h.c; g.lineWidth = 1.2;
+        g.beginPath(); g.arc(x, y, 6 + pulse * 22, 0, 6.283); g.stroke();
+        g.globalAlpha = showHubs;
+        g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, 3.2, 0, 6.283); g.fill();
+        // label, pushed into the sea for the south-east pair
+        const lx = x + 18;
+        const ly = h.name === "Gold Coast" ? y + 26 : h.name === "Brisbane" ? y - 30 : y + 4;
+        g.fillStyle = "rgba(12,23,25,.72)";
+        g.fillRect(lx - 5, ly - 12, 118, 32);
+        g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(x + 4, y); g.lineTo(lx - 4, ly - 4); g.stroke();
+        g.fillStyle = "rgba(255,255,255,.9)";
+        g.fillText(h.name.toUpperCase(), lx, ly);
+        const n = counts[h.name] || 0;
+        g.fillStyle = "rgba(255,255,255,.5)";
+        g.fillText(`${n} collaborator${n === 1 ? "" : "s"}`, lx, ly + 15);
+      });
+      g.globalAlpha = 1;
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  build();
+  document.fonts?.ready.then(() => { if (reduce) draw(performance.now()); });
+  if (reduce) draw(performance.now()); else requestAnimationFrame(draw);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (reduce) draw(performance.now()); }, 120); });
+})();
+
+/* ---------- nav state + reveal ---------- */
+const nav = document.getElementById("nav"), hero = document.getElementById("top");
+const links = [...document.querySelectorAll(".nav ul a")];
+function onScroll() {
+  nav.classList.toggle("solid", scrollY > hero.offsetHeight - 90);
+  let cur = null;
+  for (const a of links) { const s = document.querySelector(a.getAttribute("href")); if (s.getBoundingClientRect().top < 140) cur = a; }
+  links.forEach(a => a.classList.toggle("active", a === cur));
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = el.classList.contains("person") ? `${(i % 5) * 60}ms` : "0ms"; io.observe(el); });
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
