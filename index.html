@@ -288,7 +288,7 @@
       <ol class="pillars reveal">
         <li>
           <div class="chan mono"><i style="background:var(--cy7)"></i>01 · Research</div>
-          <h3>Enabling research impact through collaborations</h3>
+          <h3>Enable research impact through collaborations</h3>
         </li>
         <li>
           <div class="chan mono"><i style="background:var(--cy5)"></i>02 · Funding</div>
@@ -415,6 +415,7 @@ const MEMBERS = [
   { title: "Mr",     name: "Sach Jayasinghe",   inst: "QCIF",                               unit: "Queensland Cyber Infrastructure Foundation",       short: "QCIF",           city: "Brisbane",       photo: "images/members/sach-jayasinghe.jpg" },
   { title: "Prof",   name: "Denise Doolan",     inst: "The University of Queensland",       unit: "Institute for Molecular Bioscience",               short: "UQ",             city: "Brisbane",       photo: "images/members/denise-doolan.jpg" },
   { title: "Dr",     name: "Amanda Oliver",     inst: "QIMR Berghofer",                     unit: "Barrier Immunity Lab",                             short: "QIMR Berghofer", city: "Brisbane",       photo: "images/members/amanda-oliver.jpg" },
+  { title: "Mr",     name: "Barry Pritchard",   inst: "Sunshine Coast Health Institute",    unit: "",                                                 short: "Sunshine Coast Health Institute", city: "Sunshine Coast", photo: "" },
 ];
 
 /* Capabilities — edit here. */
@@ -458,21 +459,21 @@ MEMBERS.forEach(p => {
   const li = document.createElement("li");
   li.className = "person reveal";
   li.dataset.group = groupKey(p);
-  const full = `${p.title} ${p.name}`;
+  const full = [p.title, p.name].filter(Boolean).join(" ");
   li.innerHTML = `
     <div class="photo">
       ${p.photo
         ? `<img src="${esc(p.photo)}" alt="Portrait of ${esc(full)}" loading="lazy">`
-        : `<div class="monogram" role="img" aria-label="Photo placeholder for ${esc(full)}"><canvas></canvas><span>${esc(initials(p.name))}</span></div>`}
+        : `<div class="monogram" role="img" data-name="${esc(p.name)}" aria-label="Photo placeholder for ${esc(full)}"><canvas></canvas><span>${esc(initials(p.name))}</span></div>`}
       ${p.city ? `<span class="loc">${esc(p.city)}</span>` : ""}
     </div>
-    <p class="title">${esc(p.title)}</p>
+    ${p.title ? `<p class="title">${esc(p.title)}</p>` : `<p class="title" aria-hidden="true">&nbsp;</p>`}
     <h3>${esc(p.name)}</h3>
     <p class="inst"><b>${esc(p.inst)}</b>${esc(p.unit)}</p>`;
   list.appendChild(li);
 });
 const repaint = () => document.querySelectorAll(".monogram canvas").forEach(cv => {
-  const name = cv.parentElement.getAttribute("aria-label").replace(/^Photo placeholder for \S+ /, "");
+  const name = cv.parentElement.dataset.name;
   const p = MEMBERS.find(m => m.name === name); if (p) paintMonogram(cv, p);
 });
 requestAnimationFrame(repaint); addEventListener("resize", repaint);
